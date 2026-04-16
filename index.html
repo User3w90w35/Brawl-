@@ -1,0 +1,40 @@
+import random
+
+class Player:
+    def __init__(self, nickname, hp, damage):
+        self.nickname = nickname
+        self.hp = hp
+        self.max_hp = hp
+        self.damage = damage
+        self.super_charge = 0
+
+    def attack(self, target):
+        hit_damage = random.randint(self.damage - 100, self.damage + 100)
+        print(f"[{self.nickname}] атакует {target.nickname} на {hit_damage} урона!")
+        target.take_damage(hit_damage)
+        self.super_charge += 25
+        if self.super_charge >= 100:
+            print(f"🔥 УЛЬТА ГОТОВА ДЛЯ {self.nickname.upper()}! 🔥")
+
+    def take_damage(self, amount):
+        self.hp -= amount
+        if self.hp < 0: self.hp = 0
+        print(f"❤️ HP {self.nickname}: {self.hp}/{self.max_hp}")
+
+# Инициализация персонажа с твоим ником
+me = Player("NP | S - kamron", hp=4000, damage=850)
+enemy = Player("Bot_El_Primo", hp=6000, damage=400)
+
+print(f"--- БОЙ НАЧИНАЕТСЯ: {me.nickname} VS {enemy.nickname} ---")
+
+# Простой цикл боя
+while me.hp > 0 and enemy.hp > 0:
+    me.attack(enemy)
+    if enemy.hp > 0:
+        enemy.attack(me)
+    print("-" * 30)
+
+if me.hp > 0:
+    print(f"🏆 ПОБЕДА! {me.nickname} лучший игрок матча!")
+else:
+    print("💀 Поражение...")
